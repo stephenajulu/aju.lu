@@ -1,0 +1,36 @@
+{{- $isMap := reflect.IsMap . -}}
+{{- $limit := 3 -}}
+{{- $title := "Practice & Keystones" -}}
+{{- if $isMap -}}
+  {{- with .limit }}{{ $limit = int . }}{{ end -}}
+  {{- with .title }}{{ $title = . }}{{ end -}}
+{{- end -}}
+
+{{- $services := (where site.RegularPages "Section" "services").ByWeight -}}
+{{- if gt (len $services) 0 -}}
+<section class="home-showcase services-showcase" aria-label="{{ $title }}">
+  <div class="home-showcase__header">
+    <h2 class="home-showcase__title">{{ $title }}</h2>
+    <a href="/services/" class="home-showcase__more">All Services &rarr;</a>
+  </div>
+  <div class="services-ledger">
+    {{ range first $limit $services }}
+    <article class="services-ledger__row">
+      <div class="services-ledger__num">{{ .Params.number | default "01" }}</div>
+      <div class="services-ledger__main">
+        <h3 class="services-ledger__title">
+          <a href="{{ .RelPermalink }}">{{ .Title }}{{ if site.Params.addDot }}<span class="dot">.</span>{{ end }}</a>
+        </h3>
+        {{ with .Params.disciplines }}
+        <p class="services-ledger__disciplines">{{ delimit . " · " }}</p>
+        {{ end }}
+        <p class="services-ledger__outcome">{{ .Params.outcome | default .Description }}</p>
+      </div>
+      <div class="services-ledger__action">
+        <a href="{{ .RelPermalink }}" class="services-ledger__link">Explore &rarr;</a>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{- end -}}

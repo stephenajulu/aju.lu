@@ -1,4 +1,4 @@
-[{{ range $index, $page := .Site.RegularPages }}{{ if $index }},{{ end }}{
+[{{ range $index, $page := (where .Site.RegularPages "Params.noindex" "!=" true) }}{{ if $index }},{{ end }}{
     "t": {{ $page.Title | jsonify }},
     "u": {{ $page.RelPermalink | jsonify }},
     "s": {{ $page.Description | default ($page.Summary | plainify | truncate 160) | jsonify }},

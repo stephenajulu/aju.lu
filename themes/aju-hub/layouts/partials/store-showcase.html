@@ -1,9 +1,11 @@
 {{- $isMap := reflect.IsMap . -}}
 {{- $limit := 3 -}}
 {{- $title := "Digital Products" -}}
+{{- $showCurrency := false -}}
 {{- if $isMap -}}
   {{- with .limit }}{{ $limit = int . }}{{ end -}}
   {{- with .title }}{{ $title = . }}{{ end -}}
+  {{- with .showCurrency }}{{ $showCurrency = . }}{{ end -}}
 {{- end -}}
 
 {{- $products := (where site.RegularPages "Section" "store").ByDate.Reverse -}}
@@ -11,7 +13,15 @@
 <section class="home-showcase store-showcase" aria-label="{{ $title }}">
   <div class="home-showcase__header">
     <h2 class="home-showcase__title">{{ $title }}</h2>
-    <a href="/store/" class="home-showcase__more">Browse Store &rarr;</a>
+    <div class="home-showcase__meta-actions">
+      {{ if $showCurrency }}
+      <div class="store-currency-toggle" aria-label="Select display currency">
+        <button class="currency-btn active" data-currency="KES" type="button">KES</button>
+        <button class="currency-btn" data-currency="USD" type="button">USD</button>
+      </div>
+      {{ end }}
+      <a href="/store/" class="home-showcase__more">Browse Store &rarr;</a>
+    </div>
   </div>
   <div class="store-grid">
     {{ range first $limit $products }}

@@ -1,0 +1,38 @@
+{{- $isMap := reflect.IsMap . -}}
+{{- $limit := 3 -}}
+{{- $title := "Field Notes" -}}
+{{- if $isMap -}}
+  {{- with .limit }}{{ $limit = int . }}{{ end -}}
+  {{- with .title }}{{ $title = . }}{{ end -}}
+{{- end -}}
+
+{{- $notes := (where site.RegularPages "Section" "notes").ByDate.Reverse -}}
+{{- if gt (len $notes) 0 -}}
+<div class="notes-rail-wrap">
+  <div class="home-showcase__header">
+    <h2 class="home-showcase__title">{{ $title }}</h2>
+    <a href="/notes/" class="home-showcase__more">All Notes &rarr;</a>
+  </div>
+  <div class="notes-rail">
+    {{ range $idx, $note := first $limit $notes }}
+    {{- $noteId := $note.Params.note_id | default (printf "NOTE-%02d" (add $idx 1)) -}}
+    {{- $entryKind := $note.Params.entry_kind | default "Note" -}}
+    <article class="notes-rail__item">
+      <div class="notes-rail__meta">
+        <span class="notes-rail__code">{{ $noteId }} // {{ $entryKind }}</span>
+        <time class="notes-rail__date" datetime="{{ $note.Date.Format "2006-01-02" }}">{{ $note.Date.Format "Jan 2, 2006" }}</time>
+      </div>
+      {{ with $note.Title }}
+      <h3 class="notes-rail__title"><a href="{{ $note.RelPermalink }}">{{ . }}</a></h3>
+      {{ end }}
+      {{ with $note.Params.quote }}
+      <p class="notes-rail__excerpt">&ldquo;{{ . | truncate 135 }}&rdquo;</p>
+      {{ else }}
+      <p class="notes-rail__excerpt">{{ $note.Summary | plainify | truncate 135 }}</p>
+      {{ end }}
+      <a href="{{ $note.RelPermalink }}" class="notes-rail__more">Read note &rarr;</a>
+    </article>
+    {{ end }}
+  </div>
+</div>
+{{- end -}}

@@ -1,0 +1,53 @@
+{{ define "body_classes" }}page-home page-home-test{{ end }}
+
+{{ define "title" }}{{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{- $pages := where .Site.RegularPages "Type" "posts" -}}
+  {{- $regular := where $pages "Params.featured" "!=" true -}}
+  {{- $sorted := ($regular.ByParam "date").Reverse -}}
+  {{- if .Site.Params.sortPostsByDateOldestFirst -}}
+    {{- $sorted = $regular.ByParam "date" -}}
+  {{- end -}}
+
+  {{- $homePage := .Site.Home -}}
+  {{- $essayLimit := .Site.Params.limitHomeTestPosts | default 5 -}}
+  {{- $portfolioLimit := .Site.Params.limitPortfolioOnHomepage | default 4 -}}
+  {{- $notesLimit := .Site.Params.limitNotesOnHomepage | default 3 -}}
+  {{- $storeLimit := .Site.Params.limitStoreOnHomepage | default 3 -}}
+
+  <section class="intro">
+    {{ with $homePage.Title }}<h1>{{ . }}</h1>{{ end }}
+    {{ if .Site.Params.showIntroContentOnHomepage }}
+      <div class="intro-content">{{ $homePage.Content }}</div>
+    {{ end }}
+  </section>
+
+  {{ partial "services-showcase.html" (dict "limit" 3 "title" "Practice & Keystones") }}
+
+  {{ partial "portfolio-showcase.html" (dict "limit" $portfolioLimit "title" "Selected Work") }}
+
+  <section class="home-showcase home-editorial-split" aria-label="Recent Essays and Field Notes">
+    <div class="home-editorial-split__posts">
+      <div class="home-showcase__header">
+        <h2 class="home-showcase__title">Recent Essays</h2>
+        <a href="/posts/" class="home-showcase__more">All Essays &rarr;</a>
+      </div>
+      <div class="posts-list">
+        {{ range first $essayLimit $sorted }}
+          {{ .Render "summary" }}
+        {{ end }}
+      </div>
+      <a class="view-more" href="/posts/">More Posts &rarr;</a>
+    </div>
+
+    <aside class="home-editorial-split__notes" aria-label="Field Notes">
+      {{ partial "notes-showcase.html" (dict "limit" $notesLimit "title" "Field Notes") }}
+    </aside>
+  </section>
+
+  {{ partial "store-showcase.html" (dict "limit" $storeLimit "title" "Store & Artifacts" "showCurrency" true) }}
+{{ end }}
+
+{{ define "footer_js" }}
+{{ end }}
