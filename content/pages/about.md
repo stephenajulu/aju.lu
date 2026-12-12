@@ -1,6 +1,7 @@
 ---
 title: About me
 url: /about/
+layout: about
 image: images/me.webp
 description: "Stephen Ajulu is a Nairobi-based builder, systems architect, and multidisciplinary technologist creating sovereign infrastructure, resilient systems, and enduring artefacts."
 ---

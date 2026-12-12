@@ -1,0 +1,11 @@
+{{- $limit := int (.Get "limit" | default 3) -}}
+{{- $projects := (where site.RegularPages "Section" "projects").ByDate.Reverse -}}
+{{- if gt (len $projects) 0 -}}
+<div class="embed-showcase">
+  <div class="portfolio-grid portfolio-grid--compact">
+    {{ range first $limit $projects }}
+      {{ partial "project-card.html" . }}
+    {{ end }}
+  </div>
+</div>
+{{- end -}}

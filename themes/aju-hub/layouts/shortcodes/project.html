@@ -1,0 +1,23 @@
+{{- $id := .Get "id" | default (.Get "slug") | default (.Get 0) -}}
+{{- $project := false -}}
+{{- if $id -}}
+  {{- $cleanId := strings.TrimPrefix "projects/" (strings.TrimSuffix "/" (lower $id)) -}}
+  {{- $project = site.GetPage (printf "projects/%s" $cleanId) -}}
+  {{- if not $project -}}
+    {{- range (where site.RegularPages "Section" "projects") -}}
+      {{- $base := "" -}}
+      {{- with .File }}{{ $base = lower .ContentBaseName }}{{ end -}}
+      {{- if or (eq $base $cleanId) (eq (lower .Slug) $cleanId) (eq (lower .Title) $cleanId) -}}
+        {{- $project = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $project -}}
+<div class="embed-showcase embed-showcase--single">
+  {{ partial "project-card.html" $project }}
+</div>
+{{- else -}}
+  {{- warnf "Project shortcode could not find project: %v" $id -}}
+{{- end -}}

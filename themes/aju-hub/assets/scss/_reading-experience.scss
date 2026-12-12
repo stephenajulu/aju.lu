@@ -67,6 +67,35 @@
     }
   }
   
+  .chroma {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lntable {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+
+    td {
+      padding: 0;
+      border: none;
+      vertical-align: top;
+    }
+
+    .lntd:first-child {
+      width: 1%;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .lntd:last-child {
+      width: 99%;
+    }
+  }
+
   pre {
     margin: 0 !important;
     padding: 20px !important;

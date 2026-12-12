@@ -1,0 +1,110 @@
+{{ define "body_classes" }}page-product-single{{ end }}
+
+{{ define "main" }}
+{{- $kes := .Params.price -}}
+{{- $usd := .Params.usd_price -}}
+{{- $currency := .Params.currency | default "KES" -}}
+
+<article class="product-single">
+  <div class="product-breadcrumb">
+    <a href="/store/">&larr; Back to Store</a>
+  </div>
+
+  <div class="product-hero">
+    <div class="product-hero__media">
+      {{ partial "responsive-image.html" (dict "src" .Params.image "alt" .Title "class" "product-hero__img" "loading" "eager" "fetchpriority" "high") }}
+    </div>
+
+    <div class="product-hero__summary">
+      <div class="product-hero__meta">
+        <span class="store-card__category">{{ .Params.category | default "Digital Product" }}</span>
+        {{ with .Params.badge }}
+        <span class="product-hero__badge">{{ . }}</span>
+        {{ end }}
+      </div>
+
+      <h1 class="product-hero__title">{{ .Title }}{{ if .Site.Params.addDot }}<span class="dot">.</span>{{ end }}</h1>
+
+      <div class="product-hero__pricing">
+        <div class="product-price-box store-card__price-badge" data-kes="{{ $kes }}" data-usd="{{ $usd | default "" }}">
+          <span class="currency">{{ $currency }}</span>
+          <span class="amount">{{ $kes }}</span>
+          {{ with $usd }}
+          <span class="secondary-usd">~${{ . }}</span>
+          {{ end }}
+        </div>
+
+        {{ if $usd }}
+        <div class="store-currency-toggle" aria-label="Select display currency">
+          <button class="currency-btn active" data-currency="KES" type="button">KES</button>
+          <button class="currency-btn" data-currency="USD" type="button">USD</button>
+        </div>
+        {{ end }}
+      </div>
+
+      {{ with .Description }}
+      <p class="product-hero__desc">{{ . }}</p>
+      {{ end }}
+
+      <div class="product-hero__cta">
+        <a href="{{ .Params.paystack_url }}"
+           class="btn btn-buy btn-buy--lg btn-purchase"
+           target="_blank"
+           rel="noopener noreferrer"
+           data-umami-event="store_buy_click"
+           data-umami-event-product="{{ .Title }}"
+           data-umami-event-price="{{ $kes }}">
+          Buy Now &rarr;
+        </a>
+        <span class="product-hero__note">Instant access via checkout &bull; Commercial rights included</span>
+      </div>
+    </div>
+  </div>
+
+  {{ with .Params.deliverables }}
+  <section class="product-deliverables" aria-label="What is included">
+    <h2 class="product-section-label">What's Included</h2>
+    <ul class="product-deliverables__list">
+      {{ range . }}
+      <li>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>{{ . }}</span>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  <div class="product-content e-content content">
+    {{ .Content }}
+  </div>
+
+  <div class="product-footer-cta">
+    <div class="product-footer-cta__info">
+      <span class="store-card__category">{{ .Params.category | default "Digital Product" }}</span>
+      <h3>{{ .Title }}</h3>
+      <div class="product-price-box store-card__price-badge" data-kes="{{ $kes }}" data-usd="{{ $usd | default "" }}">
+        <span class="currency">{{ $currency }}</span>
+        <span class="amount">{{ $kes }}</span>
+        {{ with $usd }}
+        <span class="secondary-usd">~${{ . }}</span>
+        {{ end }}
+      </div>
+    </div>
+    <div class="product-footer-cta__actions">
+      <a href="/store/" class="btn-secondary">&larr; All Products</a>
+      <a href="{{ .Params.paystack_url }}"
+         class="btn btn-buy btn-buy--lg btn-purchase"
+         target="_blank"
+         rel="noopener noreferrer"
+         data-umami-event="store_buy_click"
+         data-umami-event-product="{{ .Title }}"
+         data-umami-event-price="{{ $kes }}">
+        Buy Now &rarr;
+      </a>
+    </div>
+  </div>
+</article>
+{{ end }}

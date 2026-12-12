@@ -26,4 +26,4 @@ Most energy brands in the region lean on cold, industrial blues and greys. Solar
 *   Achieved a 40% increase in brand recognition across pilot regions.
 *   Established a scalable digital framework that now powers their entire customer onboarding portal.
 
-{{< service-callout name="Product Design" url="/services/product-design-and-development/" >}}
+{{< service-callout name="Design — Brands, Products & Websites" url="/services/design/" >}}

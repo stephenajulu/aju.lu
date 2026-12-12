@@ -1,0 +1,24 @@
+{{- $id := .Get "id" | default (.Get "slug") | default (.Get 0) -}}
+{{- $product := false -}}
+{{- if $id -}}
+  {{- $cleanId := strings.TrimPrefix "store/" (strings.TrimSuffix "/" (lower $id)) -}}
+  {{- $product = site.GetPage (printf "store/%s" $cleanId) -}}
+  {{- if not $product -}}
+    {{- range (where site.RegularPages "Section" "store") -}}
+      {{- $base := "" -}}
+      {{- with .File }}{{ $base = lower .ContentBaseName }}{{ end -}}
+      {{- $pid := lower (.Params.id | default "") -}}
+      {{- if or (eq $pid $cleanId) (eq $base $cleanId) (eq (lower .Slug) $cleanId) (eq (lower .Title) $cleanId) -}}
+        {{- $product = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $product -}}
+<div class="embed-showcase embed-showcase--single">
+  {{ partial "product-card.html" $product }}
+</div>
+{{- else -}}
+  {{- warnf "Product shortcode could not find product: %v" $id -}}
+{{- end -}}

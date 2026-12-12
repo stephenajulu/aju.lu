@@ -1,0 +1,22 @@
+{{- $isMap := reflect.IsMap . -}}
+{{- $limit := 3 -}}
+{{- $title := "Digital Products" -}}
+{{- if $isMap -}}
+  {{- with .limit }}{{ $limit = int . }}{{ end -}}
+  {{- with .title }}{{ $title = . }}{{ end -}}
+{{- end -}}
+
+{{- $products := (where site.RegularPages "Section" "store").ByDate.Reverse -}}
+{{- if gt (len $products) 0 -}}
+<section class="home-showcase store-showcase" aria-label="{{ $title }}">
+  <div class="home-showcase__header">
+    <h2 class="home-showcase__title">{{ $title }}</h2>
+    <a href="/store/" class="home-showcase__more">Browse Store &rarr;</a>
+  </div>
+  <div class="store-grid">
+    {{ range first $limit $products }}
+      {{ partial "product-card.html" . }}
+    {{ end }}
+  </div>
+</section>
+{{- end -}}

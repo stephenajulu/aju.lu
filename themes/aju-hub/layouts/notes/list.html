@@ -1,30 +1,66 @@
+{{ define "body_classes" }}page-notes{{ end }}
+
 {{ define "main" }}
+{{ $perPage := .Site.Params.paginateNotes | default 6 }}
+{{ $paginator := .Paginate (.RegularPages.ByDate.Reverse) $perPage }}
+{{ $styles := slice "pinned" "sticky" "index-card" "notebook-page" }}
+
 <div class="intro">
   <h1>{{ .Title }}{{ if .Site.Params.addDot }}<span class="dot">.</span>{{ end }}</h1>
-  {{ .Content }}
+  <div class="intro-content">
+    {{ .Content }}
+  </div>
 </div>
 
-<div class="notes-feed">
-  {{ range .Paginator.Pages }}
-  <article class="note-item h-entry">
-    <div class="note-content e-content">
-      {{ .Content }}
-    </div>
-    <div class="note-meta">
-      <a href="{{ .RelPermalink }}" class="u-url">
-        <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
-          {{ .Date.Format "Jan 2, 2006 • 15:04" }}
+<div class="pinboard-grid h-feed">
+  {{ range $idx, $note := $paginator.Pages }}
+    {{ $defaultStyle := index $styles (mod $idx 4) }}
+    {{ $cardStyle := .Params.card_style | default $defaultStyle }}
+    {{ $noteId := .Params.note_id | default (printf "NOTE-%02d" (add $idx 1)) }}
+    {{ $entryKind := .Params.entry_kind | default "Note" }}
+    <article class="note-specimen note-{{ $cardStyle }} h-entry">
+      <div class="note-specimen__head">
+        <span class="note-specimen__code">{{ $noteId }} // {{ $entryKind }}</span>
+        {{ with .Params.status_label }}
+        <span class="note-specimen__status">{{ . }}</span>
+        {{ else }}
+        <time class="note-specimen__date dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+          {{ .Date.Format "Jan 2, 2006" }}
         </time>
-      </a>
-    </div>
-  </article>
+        {{ end }}
+      </div>
+
+      {{ with .Title }}
+      <h2 class="note-specimen__title p-name">
+        <a href="{{ $note.RelPermalink }}" class="u-url">{{ . }}</a>
+      </h2>
+      {{ end }}
+
+      {{ with .Params.quote }}
+      <blockquote class="note-quote p-summary">"{{ . }}"</blockquote>
+      {{ else }}
+      <div class="note-content e-content">
+        {{ .Content }}
+      </div>
+      {{ end }}
+
+      {{ with .Params.margin_note }}
+      <div class="note-margin-slip">{{ . }}</div>
+      {{ end }}
+
+      <div class="note-footnote">
+        {{ with .Params.footnote }}
+          <span>{{ . }}</span>
+        {{ else }}
+          <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+            {{ .Date.Format "Jan 2, 2006 • 15:04" }}
+          </time>
+        {{ end }}
+        <a href="{{ .RelPermalink }}" class="note-footnote__link">Read note &rarr;</a>
+      </div>
+    </article>
   {{ end }}
 </div>
 
 {{ partial "paginator.html" . }}
 {{ end }}
-
-
-
-
-

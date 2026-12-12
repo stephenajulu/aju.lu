@@ -1,6 +1,6 @@
 ---
 title: "Services"
-description: "Expert technology, design, and engineering services focused on impact and sovereignty."
+description: "Outcome-focused advisory, design, and engineering across three keystones: Architect, Design, and Build."
 ---
 
-I provide end-to-end solutions that combine technical precision with strategic design.
+Every engagement is structured around measurable operational clarity, brand authority, and long-term technical ownership. Rather than selling fragmented deliverables, I partner across three focused keystones—from strategic direction to shipped systems.

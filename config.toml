@@ -104,6 +104,9 @@ mediatype = "application/json"
   showPostsOnHomepage = true
   usePaginationOnHomepage = false
   limitPostsOnHomepage = 7 # only used if usePaginationOnHomepage is false
+  paginatePortfolio = 6
+  paginateStore = 6
+  paginateNotes = 6
   sortPostsByDateOldestFirst = false
   addDot = true
   addFrame = true
@@ -178,12 +181,7 @@ mediatype = "application/json"
     weight = 4
     url = "/cv/"
   [[menu.main]]
-    name = "Polymath Matrix"
-    parent = "more"
-    weight = 5
-    url = "/matrix/"
-  [[menu.main]]
     name = "Archive"
     parent = "more"
-    weight = 6
+    weight = 5
     url = "/archive/"

@@ -1,0 +1,16 @@
+{{ define "body_classes" }}page-about{{ end }}
+
+{{ define "main" }}
+<div class="intro">
+  <h1>{{ .Title }}{{ if .Site.Params.addDot }}<span class="dot">.</span>{{ end }}</h1>
+</div>
+
+<div class="content about-content">
+  {{ if .Params.image }}
+  <figure class="about-portrait">
+    {{ partial "responsive-image.html" (dict "src" .Params.image "alt" (.Params.imageAltAttribute | default "Stephen Ajulu") "class" "about-portrait__img" "loading" "eager" "fetchpriority" "high") }}
+  </figure>
+  {{ end }}
+  {{ .Content }}
+</div>
+{{ end }}

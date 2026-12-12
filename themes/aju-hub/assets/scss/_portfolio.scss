@@ -1,241 +1,145 @@
-/* Sovereign Portfolio - Adopted from stephenajulu.com8 & Modeled for aju.lu */
+/* Minimal Editorial Portfolio — Modeled on inspo/portfolio.jpeg & Homepage Rhythm */
 
-.portfolio-stats-ribbon {
+.portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
-  margin: 1.75rem 0 2rem 0;
-  padding: 1.25rem 1.75rem;
-  background: var(--base-offset-color);
-  border: 1px solid var(--glass-border);
-  border-radius: 14px;
-}
+  grid-template-columns: 1fr;
+  gap: 2.25rem 1.75rem;
+  margin: 2rem 0 4rem 0;
 
-.portfolio-stat-item {
-  display: flex;
-  flex-direction: column;
-
-  strong {
-    font-family: var(--font-family-heading);
-    font-size: 1.6rem;
-    color: var(--heading-color);
-    line-height: 1.1;
-    margin-bottom: 3px;
+  @include breakpoint('small') {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.75rem 1.75rem;
   }
 
-  span {
-    font-size: 0.75rem;
-    color: var(--meta-color);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+  &--compact {
+    margin: 1.5rem 0;
+    gap: 1.5rem 1.25rem;
+
+    @include breakpoint('medium') {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 }
 
-.portfolio-filter-bar {
-  display: flex;
-  gap: 0.6rem;
-  overflow-x: auto;
-  padding-bottom: 0.5rem;
-  margin-bottom: 2.5rem;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-.portfolio-filter-btn {
-  background: var(--base-offset-color);
-  border: 1px solid var(--glass-border);
-  color: var(--meta-color);
-  font-family: var(--font-family-paragraph);
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 6px 16px;
-  border-radius: 20px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all var(--transition-fast);
-
-  &:hover {
-    color: #ffffff;
-    border-color: rgba(99, 32, 214, 0.4);
-  }
-
-  &.active {
-    background: var(--highlight-color);
-    color: #ffffff;
-    border-color: var(--highlight-color);
-    box-shadow: 0 0 14px rgba(99, 32, 214, 0.35);
-  }
-}
-
-/* Portfolio Feed Architecture (stephenajulu.com8 Mosaic System) */
-.portfolio-feed {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0 -12px 4rem -12px;
-}
-
-.project-card {
-  box-sizing: border-box;
-  flex: 0 0 100%;
-  max-width: 100%;
-  padding: 0 12px;
-  margin-bottom: 2rem;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+.project-tile {
+  margin: 0;
 
   &__link {
     display: block;
-    position: relative;
-    overflow: hidden;
-    border-radius: 16px;
-    background: var(--base-offset-color);
-    border: 1px solid var(--glass-border);
     text-decoration: none !important;
-    transition: all var(--transition-fast);
+    color: inherit;
+
+    &:hover,
+    &:focus-visible {
+      outline: none;
+
+      .project-tile__img {
+        transform: scale(1.02);
+      }
+
+      .project-tile__title {
+        color: var(--highlight-color);
+      }
+    }
   }
 
-  &__image {
+  &__media {
     position: relative;
     width: 100%;
-    padding-top: 60%;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: #090312;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+    border-radius: 6px;
+    background: var(--base-offset-color);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 0.75rem;
 
+    picture,
     img {
-      position: absolute;
-      top: 0;
-      left: 0;
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
       margin: 0 !important;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
   }
 
-  &__header {
-    padding: 1.25rem;
-    background: var(--base-offset-color);
-  }
-
-  &__badges {
+  &__caption {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.5rem;
-  }
-
-  &__category {
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--highlight-color);
-  }
-
-  &__date {
-    font-size: 0.75rem;
-    color: var(--meta-color);
-    font-family: var(--font-family-monospace);
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: var(--step--1);
+    line-height: 1.45;
   }
 
   &__title {
     font-family: var(--font-family-heading);
-    font-size: var(--step-1);
+    font-weight: 600;
     color: var(--heading-color);
-    margin: 0 0 0.5rem 0;
-    line-height: 1.25;
     transition: color var(--transition-fast);
   }
 
-  &__subtitle {
-    font-size: var(--step--1);
-    line-height: 1.5;
-    color: var(--text-color);
-    opacity: 0.85;
-    margin: 0 0 0.85rem 0;
+  &__sep {
+    color: var(--meta-color);
+    opacity: 0.65;
   }
 
-  &__stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
+  &__meta {
+    font-family: var(--font-family-paragraph);
+    color: var(--meta-color);
+    font-weight: 400;
   }
-}
-
-.project-stack-tag {
-  font-family: var(--font-family-monospace);
-  font-size: 0.68rem;
-  color: var(--meta-color);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--glass-border);
-  padding: 2px 7px;
-  border-radius: 4px;
 }
 
 .portfolio-placeholder {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #12071f 0%, #090312 100%);
+  background: linear-gradient(135deg, var(--base-offset-color) 0%, var(--base-color) 100%);
 }
 
-/* Desktop Mosaic & Sliding Header Reveal (stephenajulu.com8) */
-@media only screen and (min-width: 768px) {
-  .portfolio-feed--mosaic {
-    .project-card {
-      flex: 0 0 60%;
-      max-width: 60%;
-      margin-bottom: 24px;
+/* Shared Homepage Showcase Section & Blog Embed Wrapper */
+.home-showcase {
+  margin: 3.5rem 0;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--glass-border);
 
-      &:nth-child(4n+2),
-      &:nth-child(4n+3) {
-        flex: 0 0 40%;
-        max-width: 40%;
-
-        .project-card__image {
-          padding-top: calc(88% + 6px);
-        }
-      }
-    }
+  &__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
   }
 
-  .project-card {
-    &__header {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      box-sizing: border-box;
-      padding: 1.5rem 1.75rem;
-      z-index: 2;
-      background: rgba(9, 3, 18, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(99, 32, 214, 0.35);
-      transform: translateY(100%);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  &__title {
+    font-family: var(--font-family-heading);
+    font-size: var(--step-1);
+    margin: 0;
+    color: var(--heading-color);
+    letter-spacing: -0.02em;
+  }
+
+  &__more {
+    font-family: var(--font-family-heading);
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--highlight-color);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: underline;
     }
+  }
+}
 
-    &__link:hover,
-    &__link:focus {
-      border-color: rgba(99, 32, 214, 0.5);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 25px rgba(99, 32, 214, 0.25);
+.embed-showcase {
+  margin: 2.25rem 0;
 
-      .project-card__image {
-        opacity: 0.5;
-        transform: translateY(-28px);
-      }
-
-      .project-card__header {
-        transform: translateY(0);
-      }
-
-      .project-card__title {
-        color: #ffffff;
-      }
-    }
+  &--single {
+    max-width: 480px;
   }
 }
 
@@ -292,11 +196,11 @@
 
 .project-hero-media {
   width: 100%;
-  border-radius: 16px;
+  border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--glass-border);
   margin-bottom: 2.5rem;
-  background: #090312;
+  background: var(--base-offset-color);
 
   img {
     width: 100%;
@@ -310,10 +214,9 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1.25rem;
-  padding: 1.5rem;
-  background: var(--base-offset-color);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
   margin-bottom: 3rem;
 }
 
@@ -339,16 +242,15 @@
 .dossier-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 6px;
   margin-top: 2px;
 }
 
 .dossier-tag {
-  font-family: var(--font-family-monospace);
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   color: var(--meta-color);
-  background: rgba(255, 255, 255, 0.06);
-  padding: 2px 6px;
+  border: 1px solid var(--glass-border);
+  padding: 2px 8px;
   border-radius: 4px;
 }
 
@@ -361,56 +263,4 @@
   border-top: 1px solid var(--glass-border);
   flex-wrap: wrap;
   gap: 1rem;
-}
-
-@include breakpoint('small') {
-  .portfolio-stats-ribbon {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 1rem;
-  }
-}
-
-.light-mode {
-  .portfolio-filter-btn {
-    &:hover {
-      color: var(--heading-color);
-    }
-  }
-
-  .project-card__image {
-    background: #f1f5f9;
-  }
-
-  .project-stack-tag {
-    background: rgba(0, 0, 0, 0.05);
-    border-color: rgba(0, 0, 0, 0.08);
-  }
-
-  @media only screen and (min-width: 768px) {
-    .project-card {
-      &__header {
-        background: rgba(255, 255, 255, 0.96);
-        border-top: 1px solid rgba(99, 32, 214, 0.2);
-        box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.06);
-      }
-
-      &__link:hover,
-      &__link:focus {
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12), 0 0 20px rgba(99, 32, 214, 0.15);
-
-        .project-card__title {
-          color: var(--heading-color);
-        }
-      }
-    }
-  }
-
-  .project-hero-media {
-    background: #f1f5f9;
-  }
-
-  .dossier-tag {
-    background: rgba(0, 0, 0, 0.05);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-  }
 }

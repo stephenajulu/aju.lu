@@ -1,0 +1,18 @@
+{{- $imgSrc := .Params.thumb_image | default .Params.image -}}
+{{- $category := .Params.category | default "Architecture" -}}
+<article class="project-tile">
+  <a href="{{ .RelPermalink }}" class="project-tile__link" aria-label="{{ .Title }}">
+    <div class="project-tile__media">
+      {{ if $imgSrc }}
+        {{ partial "responsive-image.html" (dict "src" $imgSrc "alt" .Title "class" "project-tile__img") }}
+      {{ else }}
+        <div class="portfolio-placeholder"></div>
+      {{ end }}
+    </div>
+    <div class="project-tile__caption">
+      <span class="project-tile__title">{{ .Title }}</span>
+      <span class="project-tile__sep" aria-hidden="true">/</span>
+      <span class="project-tile__meta">{{ $category }} {{ .Date.Format "2006" }}</span>
+    </div>
+  </a>
+</article>

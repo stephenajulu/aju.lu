@@ -1,0 +1,11 @@
+{{- $limit := int (.Get "limit" | default 3) -}}
+{{- $products := (where site.RegularPages "Section" "store").ByDate.Reverse -}}
+{{- if gt (len $products) 0 -}}
+<div class="embed-showcase">
+  <div class="store-grid">
+    {{ range first $limit $products }}
+      {{ partial "product-card.html" . }}
+    {{ end }}
+  </div>
+</div>
+{{- end -}}

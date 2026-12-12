@@ -1,123 +1,325 @@
-.notes-feed {
-  margin-top: 40px;
+/* Ajul Labs Pinboard Notes Display — Adapted to aju.lu Theme Tokens */
+
+.pinboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  margin: 2.25rem 0 3.5rem 0;
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
 }
 
-.note-item {
-  margin-bottom: 60px;
-  padding: 30px;
+.note-specimen {
+  padding: 1.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--glass-border);
   background: var(--base-offset-color);
-  border-radius: 8px;
-  border-left: 4px solid var(--highlight-color);
   position: relative;
-  transition: background 0.3s ease;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
 
-  &.single-note {
-    background: transparent;
-    padding: 0;
-    margin-top: 40px;
-    border-left: none;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--highlight-color);
   }
 
-  .note-content {
-    font-family: var(--font-family-paragraph);
-    font-size: var(--step-0);
-    line-height: 1.8;
-    color: var(--text-color);
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
 
-    p {
-      font-family: var(--font-family-paragraph);
-      font-size: var(--step-0);
-      line-height: 1.8;
-      color: var(--text-color);
-      margin-bottom: 1.25rem;
+  &__code {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--highlight-color);
+    font-weight: 700;
+  }
 
-      &:last-child {
-        margin-bottom: 0;
+  &__status {
+    font-size: 0.7rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid rgba(99, 32, 214, 0.35);
+    color: var(--heading-color);
+    background: rgba(99, 32, 214, 0.12);
+    font-weight: 600;
+  }
+
+  &__date {
+    font-size: 0.74rem;
+    color: var(--meta-color);
+  }
+
+  &__title {
+    font-family: var(--font-family-heading);
+    font-size: var(--step-1);
+    line-height: 1.25;
+    margin: 0 0 0.75rem 0;
+    color: var(--heading-color);
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+
+      &:hover {
+        color: var(--highlight-color);
       }
     }
+  }
+}
 
-    a {
-        color: var(--highlight-color);
-        text-decoration: underline;
-        font-weight: 500;
-    }
+.note-pinned {
+  background: var(--base-offset-color);
 
-    img, video {
-        max-width: 100%;
-        height: auto;
-        border-radius: 4px;
-        margin: 20px 0;
-        display: block;
-    }
+  @media (min-width: 768px) {
+    transform: rotate(-0.8deg);
+  }
+}
 
-    h1, h2, h3, h4 {
-        margin-top: 1.5rem;
-        margin-bottom: 0.75rem;
-        font-family: var(--font-family-heading);
-        color: var(--heading-color);
-        letter-spacing: -0.02em;
-        line-height: 1.25;
-    }
+.note-sticky {
+  background: rgba(99, 32, 214, 0.08);
+  border-color: rgba(99, 32, 214, 0.32);
 
-    h1 { font-size: var(--step-3); }
-    h2 { font-size: var(--step-2); }
-    h3 { font-size: var(--step-1); }
-    h4 { font-size: var(--step-0); }
+  @media (min-width: 768px) {
+    transform: rotate(1deg);
+  }
+}
 
-    ul, ol {
-        margin-left: 20px;
-        margin-bottom: 20px;
-        list-style: disc;
-        li {
-            list-style: inherit;
-            margin-bottom: 5px;
-        }
+.note-index-card {
+  background-color: var(--base-offset-color);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    var(--glass-border) 28px
+  );
+}
+
+.note-notebook-page {
+  background-color: var(--base-offset-color);
+  background-image: radial-gradient(var(--glass-border) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.note-quote {
+  font-family: var(--font-family-heading);
+  font-size: var(--step-1);
+  line-height: 1.35;
+  color: var(--heading-color);
+  margin: 0 0 1rem 0;
+  padding: 0;
+  border: none;
+  font-style: italic;
+
+  &--hero {
+    font-size: var(--step-2);
+    margin-top: 0.75rem;
+  }
+}
+
+.note-margin-slip {
+  font-style: italic;
+  font-size: var(--step--1);
+  line-height: 1.45;
+  color: var(--highlight-color);
+  margin: 0.85rem 0;
+}
+
+.note-content {
+  font-family: var(--font-family-paragraph);
+  font-size: var(--step--1);
+  line-height: 1.65;
+  color: var(--text-color);
+
+  p {
+    font-family: var(--font-family-paragraph);
+    font-size: var(--step--1);
+    line-height: 1.65;
+    color: var(--text-color);
+    margin: 0 0 0.9rem 0;
+
+    &:last-child {
+      margin-bottom: 0;
     }
   }
 
-  .note-meta {
-    margin-top: 20px;
-    padding-top: 15px;
-    border-top: 1px solid rgba(156, 163, 175, 0.2);
+  a {
+    color: var(--highlight-color);
+    text-decoration: underline;
+    font-weight: 500;
+    word-break: break-word;
+  }
+
+  blockquote {
+    margin: 0.75rem 0;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--highlight-color);
+    color: var(--heading-color);
+    font-style: italic;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 0.9rem 0;
+    display: block;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-family-heading);
+    color: var(--heading-color);
+    line-height: 1.25;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 0.9rem 1.15rem;
+    padding: 0;
+    list-style: disc;
+
+    li {
+      list-style: inherit;
+      margin-bottom: 0.35rem;
+    }
+  }
+
+  code {
+    font-size: 0.85em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background: rgba(99, 32, 214, 0.1);
+    word-break: break-word;
+  }
+}
+
+.note-footnote {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--glass-border);
+  font-size: 0.76rem;
+  color: var(--meta-color);
+
+  &__link {
+    color: var(--highlight-color);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* Single Note Page */
+.note-single {
+  max-width: 72ch;
+  margin: 0 auto 4rem auto;
+
+  &__header {
+    margin-bottom: 1.75rem;
+
+    h1 {
+      font-size: var(--step-3);
+      margin: 0.5rem 0 0.75rem 0;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  &__card {
+    padding: 1.75rem;
+
+    .note-content,
+    .note-content p {
+      font-size: var(--step-0);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 640px) {
+      padding: 1.25rem;
+    }
+  }
+}
+
+.note-breadcrumb {
+  margin-bottom: 1.5rem;
+
+  a {
     font-size: 0.85rem;
-    
-    a {
-        color: var(--meta-color);
-        text-decoration: none;
-        &:hover {
-            color: var(--highlight-color);
-        }
+    color: var(--meta-color);
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      color: var(--highlight-color);
     }
-    
-    time {
-      color: var(--meta-color);
-    }
+  }
+}
+
+.light-mode {
+  .note-sticky {
+    background: rgba(99, 32, 214, 0.05);
+    border-color: rgba(99, 32, 214, 0.25);
   }
 }
 
 /* Footnotes Styling */
 .footnotes {
-    margin-top: 60px;
-    padding-top: 20px;
-    border-top: 1px solid var(--base-offset-color);
-    font-size: 0.9rem;
-    color: var(--meta-color);
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--base-offset-color);
+  font-size: 0.9rem;
+  color: var(--meta-color);
 
-    hr {
-        display: none;
-    }
+  hr {
+    display: none;
+  }
 }
 
 sup {
-    line-height: 0;
-    a {
-        color: var(--highlight-color);
-        font-weight: 700;
-        text-decoration: none;
-        padding: 0 2px;
-        
-        &:hover {
-            text-decoration: underline;
-        }
+  line-height: 0;
+
+  a {
+    color: var(--highlight-color);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0 2px;
+
+    &:hover {
+      text-decoration: underline;
     }
+  }
 }

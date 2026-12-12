@@ -1,15 +1,46 @@
+{{ define "body_classes" }}page-note-single{{ end }}
+
 {{ define "main" }}
-<article class="note-item h-entry single-note">
-  <div class="note-content e-content">
-    {{ .Content }}
+<article class="note-single h-entry">
+  <div class="note-breadcrumb">
+    <a href="/notes/">&larr; Back to Notes</a>
   </div>
-  <div class="note-meta">
-    <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
-      {{ .Date.Format "Jan 2, 2006 • 15:04" }}
-    </time>
+
+  <header class="note-single__header">
+    <div class="note-single__meta">
+      {{ with .Params.note_id }}<span class="note-specimen__code">{{ . }}</span>{{ end }}
+      {{ with .Params.entry_kind }}<span class="note-specimen__code">{{ . }}</span>{{ end }}
+      {{ with .Params.status_label }}<span class="note-specimen__status">{{ . }}</span>{{ end }}
+      <time class="note-specimen__date dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+        {{ .Date.Format "Jan 2, 2006 • 15:04" }}
+      </time>
+    </div>
+
+    {{ with .Title }}
+    <h1 class="p-name">{{ . }}{{ if $.Site.Params.addDot }}<span class="dot">.</span>{{ end }}</h1>
+    {{ end }}
+
+    {{ with .Params.quote }}
+    <blockquote class="note-quote note-quote--hero p-summary">"{{ . }}"</blockquote>
+    {{ end }}
+  </header>
+
+  <div class="note-specimen note-single__card">
+    <div class="note-content e-content">
+      {{ .Content }}
+    </div>
+
+    {{ with .Params.margin_note }}
+    <div class="note-margin-slip">{{ . }}</div>
+    {{ end }}
+
+    {{ with .Params.footnote }}
+    <div class="note-footnote">
+      <span>{{ . }}</span>
+    </div>
+    {{ end }}
   </div>
+
   {{ partial "webmention.html" . }}
 </article>
 {{ end }}
-
-

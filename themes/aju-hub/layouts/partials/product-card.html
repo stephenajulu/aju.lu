@@ -1,0 +1,44 @@
+{{- $kes := .Params.price -}}
+{{- $usd := .Params.usd_price -}}
+{{- $category := .Params.category | default "Digital Product" -}}
+<article class="store-card" data-kes="{{ $kes }}" data-usd="{{ $usd | default "" }}">
+  <div class="store-card__inner">
+    <a href="{{ .RelPermalink }}" class="store-card__image-square" aria-label="View {{ .Title }}">
+      {{ partial "responsive-image.html" (dict "src" .Params.image "alt" .Title "class" "store-img") }}
+    </a>
+
+    <div class="store-card__content">
+      <div class="store-card__header-row">
+        <span class="store-card__category">{{ $category }}</span>
+        <div class="store-card__price-badge" data-kes="{{ $kes }}" data-usd="{{ $usd | default "" }}">
+          <span class="currency">{{ .Params.currency | default "KES" }}</span>
+          <span class="amount">{{ $kes }}</span>
+          {{ with $usd }}
+          <span class="secondary-usd">~${{ . }}</span>
+          {{ end }}
+        </div>
+      </div>
+
+      <h2 class="store-card__title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </h2>
+
+      {{ with .Description }}
+      <p class="store-card__desc">{{ . | truncate 130 }}</p>
+      {{ end }}
+
+      <div class="store-card__footer">
+        <a href="{{ .RelPermalink }}" class="store-card__details-link">Details</a>
+        <a href="{{ .Params.paystack_url }}"
+           class="btn btn-buy btn-purchase"
+           target="_blank"
+           rel="noopener noreferrer"
+           data-umami-event="store_buy_click"
+           data-umami-event-product="{{ .Title }}"
+           data-umami-event-price="{{ $kes }}">
+          Buy Now &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</article>

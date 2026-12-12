@@ -1,0 +1,34 @@
+{{ define "body_classes" }}page-store{{ end }}
+
+{{ define "main" }}
+{{ $perPage := .Site.Params.paginateStore | default 6 }}
+{{ $paginator := .Paginate (.RegularPages.ByDate.Reverse) $perPage }}
+
+<div class="intro">
+  <h1>{{ .Title }}{{ if .Site.Params.addDot }}<span class="dot">.</span>{{ end }}</h1>
+  <div class="intro-content">
+    {{ .Content }}
+  </div>
+
+  <div class="store-toolbar">
+    <div class="store-toolbar-info">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <span>Direct Founder Delivery &bull; Instant Digital Access</span>
+    </div>
+    <div class="store-currency-toggle" aria-label="Select display currency">
+      <button class="currency-btn active" data-currency="KES" type="button">KES</button>
+      <button class="currency-btn" data-currency="USD" type="button">USD</button>
+    </div>
+  </div>
+</div>
+
+<div class="store-grid">
+  {{ range $paginator.Pages }}
+    {{ partial "product-card.html" . }}
+  {{ end }}
+</div>
+
+{{ partial "paginator.html" . }}
+{{ end }}

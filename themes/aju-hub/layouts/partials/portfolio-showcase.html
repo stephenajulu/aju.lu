@@ -1,0 +1,22 @@
+{{- $isMap := reflect.IsMap . -}}
+{{- $limit := 4 -}}
+{{- $title := "Selected Work" -}}
+{{- if $isMap -}}
+  {{- with .limit }}{{ $limit = int . }}{{ end -}}
+  {{- with .title }}{{ $title = . }}{{ end -}}
+{{- end -}}
+
+{{- $projects := (where site.RegularPages "Section" "projects").ByDate.Reverse -}}
+{{- if gt (len $projects) 0 -}}
+<section class="home-showcase portfolio-showcase" aria-label="{{ $title }}">
+  <div class="home-showcase__header">
+    <h2 class="home-showcase__title">{{ $title }}</h2>
+    <a href="/projects/" class="home-showcase__more">All Work &rarr;</a>
+  </div>
+  <div class="portfolio-grid">
+    {{ range first $limit $projects }}
+      {{ partial "project-card.html" . }}
+    {{ end }}
+  </div>
+</section>
+{{- end -}}

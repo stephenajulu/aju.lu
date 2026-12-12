@@ -268,3 +268,62 @@ document.addEventListener('DOMContentLoaded', () => {
         reveals.forEach(r => r.classList.add('active'));
     }
 });
+
+// 5. Store Currency Switcher & Checkout Feedback
+document.addEventListener('DOMContentLoaded', () => {
+    const currencyBtns = document.querySelectorAll('.currency-btn');
+    const priceTargets = document.querySelectorAll('.store-card__price-badge');
+
+    function applyStoreCurrency(selectedCurrency) {
+        currencyBtns.forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-currency') === selectedCurrency);
+        });
+
+        priceTargets.forEach(target => {
+            const kes = target.getAttribute('data-kes');
+            const usd = target.getAttribute('data-usd');
+            if (!kes) return;
+
+            const currEl = target.querySelector('.currency');
+            const amtEl = target.querySelector('.amount');
+            const secEl = target.querySelector('.secondary-usd');
+
+            if (selectedCurrency === 'USD' && usd) {
+                if (currEl) currEl.innerText = '$';
+                if (amtEl) amtEl.innerText = usd;
+                if (secEl) secEl.innerText = `~KES ${kes}`;
+            } else {
+                if (currEl) currEl.innerText = 'KES';
+                if (amtEl) amtEl.innerText = kes;
+                if (secEl && usd) secEl.innerText = `~$${usd}`;
+            }
+        });
+    }
+
+    if (currencyBtns.length > 0 && priceTargets.length > 0) {
+        const savedCurrency = localStorage.getItem('store_currency');
+        if (savedCurrency === 'USD' || savedCurrency === 'KES') {
+            applyStoreCurrency(savedCurrency);
+        }
+
+        currencyBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const selected = btn.getAttribute('data-currency') || 'KES';
+                localStorage.setItem('store_currency', selected);
+                applyStoreCurrency(selected);
+            });
+        });
+    }
+
+    document.querySelectorAll('.btn-purchase').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const originalText = this.innerText;
+            this.innerText = 'Opening...';
+            this.style.opacity = '0.75';
+            setTimeout(() => {
+                this.innerText = originalText;
+                this.style.opacity = '1';
+            }, 3000);
+        });
+    });
+});

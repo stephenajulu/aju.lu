@@ -1,45 +1,61 @@
+{{ define "body_classes" }}page-services{{ end }}
+
 {{ define "main" }}
 <div class="intro">
   <h1>{{ .Title }}{{ if .Site.Params.addDot }}<span class="dot">.</span>{{ end }}</h1>
-  {{ .Content }}
-</div>
-
-<div class="achievements-bar">
-    <div class="achievement-item">
-        <span class="achievement-value">12+</span>
-        <span class="achievement-label">Years Experience</span>
-    </div>
-    <div class="achievement-item">
-        <span class="achievement-value">76+</span>
-        <span class="achievement-label">Projects Completed</span>
-    </div>
-    <div class="achievement-item">
-        <span class="achievement-value">96%</span>
-        <span class="achievement-label">Client Satisfaction</span>
-    </div>
-</div>
-
-<div class="services-grid">
-  {{ range .RegularPages.ByWeight }}
-  <div class="service-card">
-    <div class="service-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-    </div>
-    <h2 class="service-title">{{ .Title }}</h2>
-    <p class="service-description">{{ .Description }}</p>
-    <a href="{{ .RelPermalink }}" class="service-link dramatic">Learn more &rarr;</a>
+  <div class="intro-content">
+    {{ .Content }}
   </div>
+</div>
+
+<section class="services-list" aria-label="Core service keystones">
+  {{ range .RegularPages.ByWeight }}
+  <article class="service-keystone">
+    <div class="service-keystone__meta">
+      <span class="service-keystone__number">{{ .Params.number | default "01" }}</span>
+      <span class="service-keystone__kicker">Keystone</span>
+    </div>
+
+    <div class="service-keystone__body">
+      <h2 class="service-keystone__title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}{{ if $.Site.Params.addDot }}<span class="dot">.</span>{{ end }}</a>
+      </h2>
+
+      {{ with .Params.disciplines }}
+      <p class="service-keystone__disciplines">
+        {{ delimit . " · " }}
+      </p>
+      {{ end }}
+
+      {{ with .Params.outcome }}
+      <p class="service-keystone__outcome">{{ . }}</p>
+      {{ else }}
+      <p class="service-keystone__outcome">{{ .Description }}</p>
+      {{ end }}
+
+      {{ with .Params.outcomes }}
+      <ul class="service-keystone__outcomes">
+        {{ range . }}
+        <li>{{ . }}</li>
+        {{ end }}
+      </ul>
+      {{ end }}
+
+      <div class="service-keystone__actions">
+        <a href="{{ .RelPermalink }}" class="service-keystone__link">Explore {{ .Title }} &rarr;</a>
+        <a href="/contact/" class="service-keystone__secondary">Discuss an engagement</a>
+      </div>
+    </div>
+  </article>
   {{ end }}
-</div>
+</section>
 
-<div class="services-cta">
-    <h2 class="dramatic">Ready to start a project?</h2>
-    <p>Let's collaborate to build something impactful and sovereign.</p>
-    <a href="/contact/" class="btn-primary">Get in Touch</a>
-</div>
+<section class="services-footer-cta">
+  <h2>Working through a transition or new build?</h2>
+  <p>Bring the constraint, system, or ambition. We will scope the shortest path from direction to durable execution.</p>
+  <div class="services-footer-cta__links">
+    <a href="/contact/" class="btn-primary">Book a Strategy Call &rarr;</a>
+    <a href="/projects/" class="service-keystone__secondary">View Selected Work</a>
+  </div>
+</section>
 {{ end }}
-
-
-
-
-
