@@ -1,5 +1,5 @@
 ---
-title: Exploring Ideas. Engineering Possibilities.
+title:
 description: Stephen Ajulu is a Nairobi-based seasoned multidisciplinary technologist, systems architect, founder/builder, and strategic IT advisor with 13+ years of experience in research, design, development, engineering, business, and technology. Founder of JULZ, Julz Insight, and AJUstudio, he creates sovereign business systems for African enterprises and sustainable, enduring artifacts for global impact.
 ---
 
